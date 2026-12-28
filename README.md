@@ -21,7 +21,7 @@ The name comes from the suit that turned an ordinary earthworm into a hero.
 * **Game speed**: normal (the original's 58.8 Hz) or 70 Hz, about 19% faster.
 * **RecompLauncher Easy Setup**: pick your CD image once and press Play.
 
-Not tried yet on a real Intel Mac or a Steam Deck.
+Not tried yet on a Steam Deck.
 
 **No game data is included.** You need your own copy of the original **Windows 95 CD**. The program reads the game files
 and the CD audio tracks from your disc image once, and checks `WORM.EXE` by SHA-256. It was made and tested with the
