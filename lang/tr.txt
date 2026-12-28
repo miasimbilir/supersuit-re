@@ -1,0 +1,160 @@
+# Supersuit RE - Turkish. "English text = translation". UTF-8. Lines starting with # are comments.
+# The long text of the ending is in tr-ending.txt.
+
+# The game's own menus
+CONTINUE = DEVAM ET
+NEW GAME = YENİ OYUN
+LEVEL SELECT = BÖLÜM SEÇ
+OPTIONS = SEÇENEKLER
+QUIT = ÇIKIŞ
+RESUME = OYUNA DÖN
+MAIN MENU = ANA MENÜ
+YES = EVET
+NO = HAYIR
+PAUSED = DURAKLATILDI
+LANGUAGE = DİL
+DIFFICULTY = ZORLUK
+KEYBOARD = KLAVYE
+CONTROLLER = OYUN KOLU
+NO CONTROLLER = OYUN KOLU YOK
+MUSIC = MÜZİK
+MUSIC VOLUME = MÜZİK SESİ
+SOUND EFFECTS = SES EFEKTLERİ
+EFFECTS VOLUME = EFEKT SESİ
+FULL SCREEN = TAM EKRAN
+WIDESCREEN = GENİŞ EKRAN
+FILTER = FİLTRE
+GAME SPEED = OYUN HIZI
+ON = AÇIK
+OFF = KAPALI
+EASY = KOLAY
+NORMAL = NORMAL
+DIFFICULT = ZOR
+FAST 70 HZ = HIZLI 70 HZ
+SHARP = KESKİN
+FAITHFUL = ASLINA UYGUN
+JUMP = ZIPLA
+FIRE = ATEŞ
+WHIP = KIRBAÇ
+UP = YUKARI
+DOWN = AŞAĞI
+LEFT = SOL
+RIGHT = SAĞ
+SPACE = BOŞLUK
+PRESS A KEY = BİR TUŞA BAS
+PRESS A BUTTON = BİR DÜĞMEYE BAS
+CROSS = ÇARPI
+CIRCLE = DAİRE
+SQUARE = KARE
+TRIANGLE = ÜÇGEN
+Loading... = YÜKLENİYOR...
+Start a new game? Your saved progress will be lost. = YENİ OYUN BAŞLASIN MI? KAYITLI İLERLEMEN SİLİNECEK.
+Quit this adventure? = BU MACERADAN ÇIKILSIN MI?
+Are you sure you want to give up the current game? = ŞU ANKİ OYUNU BIRAKMAK İSTEDİĞİNE EMİN MİSİN?
+
+# Level names. "^" is a line break; the colourful letters have only A-Z 0-9 : ! . ? ' , and accents; about 16 letters fit on a line
+NEW JUNK CITY = YENİ HURDA ŞEHRİ
+WHAT THE HECK? = NE CEHENNEM BU?
+SNOT A PROBLEM!^ROUND 1 = Sümkür gitsin!^RAUNT 1
+SNOT A PROBLEM!^ROUND 2 = Sümkür gitsin!^RAUNT 2
+SNOT A PROBLEM!^ROUND 3 = Sümkür gitsin!^RAUNT 3
+FOR PETE'S SAKE! = PETE AŞKINA!
+BUTTVILLE = POPOKENT
+LEVEL 5 = BÖLÜM 5
+INTESTINAL^DISTRESS! = BAĞIRSAK^SANCISI!
+DOWN THE TUBES = Boru değil!
+TUBE RACE = BORU YARIŞI
+WHO TURNED OUT^THE LIGHT? = IŞIĞI KİM^SÖNDÜRDÜ?
+MORE JUNK = DAHA ÇOK HURDA
+
+# The same levels in the level list, where the game writes them differently
+Snot a Problem - Round 1 = SÜMÜK GİBİ İŞ - RAUNT 1
+Snot a Problem - Round 2 = SÜMÜK GİBİ İŞ - RAUNT 2
+Snot a Problem - Round 3 = SÜMÜK GİBİ İŞ - RAUNT 3
+For Pete's Sake = PETE AŞKINA
+Intestinal Distress = BAĞIRSAK SANCISI
+Who Turned Out the Light? = IŞIĞI KİM SÖNDÜRDÜ?
+
+# Short messages during the game, in the same colourful letters
+VERY COOL = ÇOK HAVALI
+WARNING = DİKKAT
+COW LAUNCHED = İNEK FIRLATILDI
+USE YOUR HEAD! = KAFANI KULLAN!
+FINISH HIM! = BİTİR İŞİNİ!
+PSYCROW^WON THE RACE! = YARIŞI^PSYCROW KAZANDI!
+LOADING = YÜKLENİYOR
+USE THE CRATE = KASAYI KULLAN
+BONUS ROUND! = BONUS TUR!
+
+# Credits: job titles, one line of at most 38 letters
+EARTHWORM JIM FOR WINDOWS 95 = WINDOWS 95 İÇİN EARTHWORM JIM
+PRODUCER = YAPIMCI
+ASSOCIATE PRODUCER = YARDIMCI YAPIMCI
+WINDOWS 95 PROGRAMMING = WINDOWS 95 PROGRAMLAMA
+PROGRAMMER = PROGRAMCI
+ADDITIONAL PROGRAMMING = EK PROGRAMLAMA
+QUALITY ASSURANCE DIRECTOR = KALİTE GÜVENCE DİREKTÖRÜ
+QUALITY ASSURANCE MANAGER = KALİTE GÜVENCE YÖNETİCİSİ
+QA PROJECT LEAD = TEST PROJE LİDERİ
+TESTERS = TEST EDENLER
+DEVELOPMENT TOOLS = GELİŞTİRME ARAÇLARI
+256 COLOR ART CONVERSION = 256 RENK GRAFİK UYARLAMASI
+ART DIRECTOR = SANAT YÖNETMENİ
+BACKGROUND ART = ARKA PLAN ÇİZİMLERİ
+BACKGROUND CLEANUP = ARKA PLAN TEMİZLEME
+ARTISTS = ÇİZERLER
+ANIMATION RENDERING = ANİMASYON İŞLEME
+ADDITIONAL AUDIO ENGINEERING = EK SES MÜHENDİSLİĞİ
+ORIGINAL SEGA CD PROGRAMMING = ORİJİNAL SEGA CD PROGRAMLAMA
+ORIGINAL CONCEPT = ORİJİNAL FİKİR
+LEVEL DESIGNER = BÖLÜM TASARIMCISI
+DIRECTING ANIMATOR = ANİMASYON YÖNETMENİ
+ANIMATORS = ANİMATÖRLER
+LEAD ARTIST = BAŞ ÇİZER
+INK AND PAINT = MÜREKKEP VE BOYA
+CLEANUP = TEMİZLEME
+ASSISTANT ARTIST = YARDIMCI ÇİZER
+MUSIC AND SOUND EFFECTS = MÜZİK VE SES EFEKTLERİ
+SPECIAL THANKS = ÖZEL TEŞEKKÜRLER
+AND ESPECIALLY... = VE ÖZELLİKLE...
+THE END = SON
+REALLY! = GERÇEKTEN!
+BYE! = GÜLE GÜLE!
+
+# Drawn with a Windows font; only Western European letters
+win.PAUSED = DURAKLATILDI
+win.DEMONSTRATION = TANITIM
+
+# First start (message boxes). \n is a line break
+first.info = Oyunu oynamak için Earthworm Jim: Special Edition (Windows 95) CD'sinin kendi kopyan gerekir.\n\nBir sonraki pencerede CD görüntüsünü (.cue, .ccd ya da .iso) seç. Oyun dosyaları ve müzikler bir kez kopyalanır; orijinal dosyalarına dokunulmaz.\n\nZip içindeyse önce zip'i aç.
+Choose image = Görüntü seç
+Choose folder = Klasör seç
+Cancel = Vazgeç
+Preparing the game = Oyun hazırlanıyor
+first.nomusic = Hazır. Bu kopyada CD müzik izleri yok: oyun müziksiz çalışacak.\nMüzik için .cue/.bin ya da .ccd/.img görüntüsü kullan.
+This copy could not be used: = Bu kopya kullanılamadı:
+
+# Words that are part of a picture. "^" = the second colour starts. The three lines of YOU HAVE EARNED / A / CONTINUE 2 and of
+# U'RE / THE / BEST are read one after the other. Drawn letters: src/hooks/picture_text.c
+picture.GAME OVER = OYUN^BİTTİ
+picture.YOU HAVE EARNED = BİR DEVAM HAKKI
+picture.A = DAHA
+picture.CONTINUE 2 = KAZANDIN
+picture.CONTINUE = DEVAM
+picture.NO = HAYIR
+picture.YES = EVET
+# U'RE / THE / BEST is a joke in text-message spelling, so it is not translated word by word but with an everyday phrase of the
+# language (Italian: 6 = sei). THE = - : no middle line.
+picture.U'RE = SEN 1
+picture.THE = -
+picture.BEST = NUMARASIN
+
+# Signs inside the levels (src/hooks/sprite_text.c)
+sprite.CONTINUE = DEVAM
+sprite.RUN HERE = BURAYA^KOŞ
+sprite.STUD = KOÇ
+sprite.WIMP = ÖDLEK
+sprite.ADVANCED = USTALARA
+sprite.HOME = EVE
+sprite.CLOSED = KAPALI
+sprite.OPEN = AÇIK

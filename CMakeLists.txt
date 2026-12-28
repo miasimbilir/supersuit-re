@@ -1,0 +1,52 @@
+cmake_minimum_required(VERSION 3.20)
+project(Recomp C)
+set(CMAKE_C_STANDARD 11)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS src/version.h)
+file(STRINGS src/version.h APP_FILE REGEX "define APP_FILE ")
+string(REGEX REPLACE ".*APP_FILE +\"([^\"]*)\".*" "\\1" APP_FILE "${APP_FILE}")   # name of the finished program
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")   # C runtime inside the program: no Visual C++ Redistributable needed
+if(WIN32)
+  list(APPEND CMAKE_PREFIX_PATH "${CMAKE_CURRENT_SOURCE_DIR}/third_party/sdl3")
+endif()
+find_package(SDL3 REQUIRED CONFIG)
+
+# Translated game code is a separate library: it is not rebuilt when the compat layer changes
+file(GLOB GEN_C CONFIGURE_DEPENDS gen/*.c)
+add_library(gamecode STATIC ${GEN_C})
+file(GLOB RT_C CONFIGURE_DEPENDS src/runtime/*.c)
+file(GLOB COMPAT_C CONFIGURE_DEPENDS src/compat/*.c)
+file(GLOB HOOKS_C CONFIGURE_DEPENDS src/hooks/*.c)   # handwritten hooks called from gen/ (tools/hooks.py)
+if(WIN32)
+  set(WIN_RES src/app.rc src/app.manifest)
+endif()
+add_executable(recomp src/main.c src/prepare.c ${RT_C} ${COMPAT_C} ${HOOKS_C} ${WIN_RES})
+set_target_properties(recomp PROPERTIES OUTPUT_NAME "${APP_FILE}")
+if(MSVC)
+  # No console window; main() is kept. stdout still works when a parent (RecompLauncher) redirects it.
+  target_link_options(recomp PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup)
+endif()
+target_link_libraries(recomp PRIVATE gamecode SDL3::SDL3)
+if(MSVC)
+  target_compile_options(gamecode PRIVATE /bigobj /W1 /wd4102 /MP /utf-8)
+  target_compile_options(recomp PRIVATE /W3 /wd4146 /wd4244 /wd4018 /utf-8)
+  target_compile_definitions(recomp PRIVATE _CRT_SECURE_NO_WARNINGS)
+  target_compile_definitions(gamecode PRIVATE _CRT_SECURE_NO_WARNINGS)
+endif()
+if(NOT MSVC)
+  # The translated code is x86 integer arithmetic (wrap-around) over one byte array, and x87 results must not depend on
+  # fused multiply-add (arm64)
+  target_compile_options(gamecode PRIVATE -O2 -fwrapv -fno-strict-aliasing -ffp-contract=off -w)
+  target_compile_options(recomp PRIVATE -O2 -fwrapv -fno-strict-aliasing -ffp-contract=off -Wall)
+  target_link_libraries(recomp PRIVATE m)
+endif()
+if(APPLE)
+  set_target_properties(recomp PROPERTIES BUILD_RPATH "@executable_path/../Frameworks" INSTALL_RPATH "@executable_path/../Frameworks")
+elseif(UNIX)
+  # the package carries libSDL3.so.0 next to the program
+  set_target_properties(recomp PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN")
+  install(TARGETS recomp RUNTIME DESTINATION .)   # used by tools/package_linux.sh: drops the build folder from the RPATH
+endif()
+if(WIN32)
+  add_custom_command(TARGET recomp POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    $<TARGET_FILE:SDL3::SDL3> $<TARGET_FILE_DIR:recomp>)
+endif()

@@ -1,0 +1,11 @@
+gen/
+build/
+build-linux/
+build-macos/
+package/output/
+original/
+tests/output/
+recompdata/
+runs/
+__pycache__/
+*.pyc

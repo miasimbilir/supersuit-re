@@ -1,0 +1,160 @@
+# Supersuit RE - French. "English text = translation". UTF-8. Lines starting with # are comments.
+# The long text of the ending is in fr-ending.txt.
+
+# The game's own menus
+CONTINUE = CONTINUER
+NEW GAME = NOUVELLE PARTIE
+LEVEL SELECT = CHOIX DU NIVEAU
+OPTIONS = OPTIONS
+QUIT = QUITTER
+RESUME = REPRENDRE
+MAIN MENU = MENU PRINCIPAL
+YES = OUI
+NO = NON
+PAUSED = PAUSE
+LANGUAGE = LANGUE
+DIFFICULTY = DIFFICULTÉ
+KEYBOARD = CLAVIER
+CONTROLLER = MANETTE
+NO CONTROLLER = AUCUNE MANETTE
+MUSIC = MUSIQUE
+MUSIC VOLUME = VOLUME MUSIQUE
+SOUND EFFECTS = EFFETS SONORES
+EFFECTS VOLUME = VOLUME EFFETS
+FULL SCREEN = PLEIN ÉCRAN
+WIDESCREEN = ÉCRAN LARGE
+FILTER = FILTRE
+GAME SPEED = VITESSE DU JEU
+ON = OUI
+OFF = NON
+EASY = FACILE
+NORMAL = NORMAL
+DIFFICULT = DIFFICILE
+FAST 70 HZ = RAPIDE 70 HZ
+SHARP = NET
+FAITHFUL = FIDÈLE
+JUMP = SAUTER
+FIRE = TIRER
+WHIP = FOUET
+UP = HAUT
+DOWN = BAS
+LEFT = GAUCHE
+RIGHT = DROITE
+SPACE = ESPACE
+PRESS A KEY = APPUIE SUR UNE TOUCHE
+PRESS A BUTTON = APPUIE SUR UN BOUTON
+CROSS = CROIX
+CIRCLE = ROND
+SQUARE = CARRÉ
+TRIANGLE = TRIANGLE
+Loading... = CHARGEMENT...
+Start a new game? Your saved progress will be lost. = COMMENCER UNE NOUVELLE PARTIE ? TA PROGRESSION SERA PERDUE.
+Quit this adventure? = QUITTER CETTE AVENTURE ?
+Are you sure you want to give up the current game? = VEUX-TU VRAIMENT ABANDONNER LA PARTIE EN COURS ?
+
+# Level names. "^" is a line break; the colourful letters have only A-Z 0-9 : ! . ? ' , and accents; about 16 letters fit on a line
+NEW JUNK CITY = NEW JUNK CITY
+WHAT THE HECK? = QUEL ENFER ?
+SNOT A PROBLEM!^ROUND 1 = MORVE DE RIRE !^ROUND 1
+SNOT A PROBLEM!^ROUND 2 = MORVE DE RIRE !^ROUND 2
+SNOT A PROBLEM!^ROUND 3 = MORVE DE RIRE !^ROUND 3
+FOR PETE'S SAKE! = Pour l'amour^de Pete !
+BUTTVILLE = FESSEVILLE
+LEVEL 5 = NIVEAU 5
+INTESTINAL^DISTRESS! = DOULEURS^INTESTINALES !
+DOWN THE TUBES = AU FOND DU TUBE
+TUBE RACE = COURSE EN TUBE
+WHO TURNED OUT^THE LIGHT? = QUI A ÉTEINT^LA LUMIÈRE ?
+MORE JUNK = ENCORE DU JUNK
+
+# The same levels in the level list, where the game writes them differently
+Snot a Problem - Round 1 = MORVE DE RIRE - ROUND 1
+Snot a Problem - Round 2 = MORVE DE RIRE - ROUND 2
+Snot a Problem - Round 3 = MORVE DE RIRE - ROUND 3
+For Pete's Sake = POUR PETE
+Intestinal Distress = DOULEURS INTESTINALES
+Who Turned Out the Light? = QUI A ÉTEINT LA LUMIÈRE ?
+
+# Short messages during the game, in the same colourful letters
+VERY COOL = TROP COOL
+WARNING = ATTENTION
+COW LAUNCHED = VACHE LANCÉE
+USE YOUR HEAD! = FAIS MARCHER^TA TÊTE !
+FINISH HIM! = AU TAPIS !
+PSYCROW^WON THE RACE! = PSYCROW^A GAGNÉ !
+LOADING = CHARGEMENT
+USE THE CRATE = PRENDS LA CAISSE
+BONUS ROUND! = TOUR BONUS !
+
+# Credits: job titles, one line of at most 38 letters
+EARTHWORM JIM FOR WINDOWS 95 = EARTHWORM JIM POUR WINDOWS 95
+PRODUCER = PRODUCTEUR
+ASSOCIATE PRODUCER = PRODUCTEUR ASSOCIÉ
+WINDOWS 95 PROGRAMMING = PROGRAMMATION WINDOWS 95
+PROGRAMMER = PROGRAMMEUR
+ADDITIONAL PROGRAMMING = PROGRAMMATION ADDITIONNELLE
+QUALITY ASSURANCE DIRECTOR = DIRECTEUR ASSURANCE QUALITÉ
+QUALITY ASSURANCE MANAGER = RESPONSABLE ASSURANCE QUALITÉ
+QA PROJECT LEAD = CHEF DE PROJET TEST
+TESTERS = TESTEURS
+DEVELOPMENT TOOLS = OUTILS DE DÉVELOPPEMENT
+256 COLOR ART CONVERSION = CONVERSION EN 256 COULEURS
+ART DIRECTOR = DIRECTEUR ARTISTIQUE
+BACKGROUND ART = DÉCORS
+BACKGROUND CLEANUP = MISE AU PROPRE DES DÉCORS
+ARTISTS = GRAPHISTES
+ANIMATION RENDERING = RENDU DES ANIMATIONS
+ADDITIONAL AUDIO ENGINEERING = INGÉNIERIE AUDIO ADDITIONNELLE
+ORIGINAL SEGA CD PROGRAMMING = PROGRAMMATION SEGA CD ORIGINALE
+ORIGINAL CONCEPT = CONCEPT ORIGINAL
+LEVEL DESIGNER = CONCEPTEUR DES NIVEAUX
+DIRECTING ANIMATOR = DIRECTEUR DE L'ANIMATION
+ANIMATORS = ANIMATEURS
+LEAD ARTIST = GRAPHISTE PRINCIPAL
+INK AND PAINT = ENCRAGE ET COULEUR
+CLEANUP = MISE AU PROPRE
+ASSISTANT ARTIST = ASSISTANT GRAPHISTE
+MUSIC AND SOUND EFFECTS = MUSIQUE ET EFFETS SONORES
+SPECIAL THANKS = REMERCIEMENTS
+AND ESPECIALLY... = ET TOUT PARTICULIÈREMENT...
+THE END = FIN
+REALLY! = VRAIMENT !
+BYE! = SALUT !
+
+# Drawn with a Windows font; only Western European letters
+win.PAUSED = PAUSE
+win.DEMONSTRATION = DÉMONSTRATION
+
+# First start (message boxes). \n is a line break
+first.info = Il te faut ta propre copie du CD Earthworm Jim: Special Edition (Windows 95).\n\nDans la fenêtre suivante, choisis l'image du CD (.cue, .ccd ou .iso). Les fichiers du jeu et la musique sont copiés une seule fois ; tes fichiers d'origine ne sont pas modifiés.\n\nSi elle est dans un fichier zip, extrais-la d'abord.
+Choose image = Choisir l'image
+Choose folder = Choisir un dossier
+Cancel = Annuler
+Preparing the game = Préparation du jeu
+first.nomusic = Prêt. Cette copie n'a pas de pistes musicales : le jeu fonctionnera sans musique.\nPour la musique, utilise une image .cue/.bin ou .ccd/.img.
+This copy could not be used: = Cette copie n'a pas pu être utilisée :
+
+# Words that are part of a picture. "^" = the second colour starts. The three lines of YOU HAVE EARNED / A / CONTINUE 2 and of
+# U'RE / THE / BEST are read one after the other. Drawn letters: src/hooks/picture_text.c
+picture.GAME OVER = PARTIE^FINIE
+picture.YOU HAVE EARNED = TU AS GAGNÉ
+picture.A = UNE
+picture.CONTINUE 2 = CHANCE
+picture.CONTINUE = CONTINUER
+picture.NO = NON
+picture.YES = OUI
+# U'RE / THE / BEST is a joke in text-message spelling, so it is not translated word by word but with an everyday phrase of the
+# language (Italian: 6 = sei). THE = - : no middle line.
+picture.U'RE = T'ES
+picture.THE = TROP
+picture.BEST = FORT
+
+# Signs inside the levels (src/hooks/sprite_text.c)
+sprite.CONTINUE = CONTINUER
+sprite.RUN HERE = PAR^ICI
+sprite.STUD = DUR
+sprite.WIMP = MOU
+sprite.ADVANCED = EXPERTS
+sprite.HOME = MAISON
+sprite.CLOSED = FERMÉ
+sprite.OPEN = OUVERT

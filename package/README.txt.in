@@ -1,0 +1,20 @@
+@NAME@ @VERSION@
+Earthworm Jim: Special Edition (Windows 95, 1995) recompiled for today's computers: native 64-bit, SDL3, full screen,
+16:9 / 16:10 widescreen, Sharp / Faithful / CRT filters, console-style menus, modern controllers, and continue from the
+last level. In English, Turkish, German, French, Spanish and Italian (voices in English).
+
+You need your own copy of the Earthworm Jim: Special Edition Windows 95 CD as a disc image: .cue/.bin or .ccd/.img
+(with CD music), or .iso / a copy of the CD folder (no music). Tested with the Australian release; another release works
+only if its WORM.EXE is the same file (the program checks it and tells you). No game files are included.
+
+With RecompLauncher: add @NAME@, point it at your CD image, press Play.
+By hand: start @PROGRAM@ and choose your CD image when asked (or run once:
+  @COMMAND@ --prepare --game=<your .cue file>).
+@PLATFORM@
+Controls: arrow keys move, W jump, E fire, Q whip, Esc pause menu, Alt+Enter full screen.
+Controllers: A jump, B fire, X whip, Start pause (remappable in Options > Controller).
+Language: Options > Language (starts in your system's language).
+Settings and saves: @SAVES@
+
+Recomp: MiAsimBilir. Earthworm Jim (c) 1995 its owners. Fan project, not affiliated with them.
+Third-party: SDL3 (zlib), dialog font derived from Liberation Sans/Serif (SIL OFL 1.1) - see licenses/.

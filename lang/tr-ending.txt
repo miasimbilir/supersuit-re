@@ -1,0 +1,52 @@
+# The worm text of the ending. "#" at the start of a line = comment, "= " = heading, an empty line starts a new paragraph.
+
+= Ne solucan ama!
+= Kolayda oynadın ha!!
+
+Gerçek sonu görmek istiyorsan zorluk ayarını yükseltsen iyi olur. Ama madem buradasın..................
+
+= Solucan nedir?
+
+Yumuşak, uzun, çoğu zaman boru biçiminde gövdesi olan ve omurgası bulunmayan (hepsi değil) yetişkin hayvanlara genelde solucan denir.
+
+Solucanlar birbirinden o kadar farklıdır ki zoologlar onları tek bir grupta toplamaz; filum denen, çoğu birbiriyle akraba olmayan bir düzine kadar gruba ayırırlar.
+
+Örnek olarak sıradan bahçe solucanını alalım: İnce, buruşuk ve cılızdır; ta ki kafasına tek parça, sesten hızlı, kriyojenik, plazma-lastik, animatik, tekno-zımbırtı bir uzay giysisi düşene kadar. Ondan sonra şişko kargalara ve türlü tuhaf yaratığa karşı bir fobi geliştirir (ama bunu zaten biliyordun, değil mi!!!)
+
+Günlük dilde solucan adı başka hayvanlar (ya da sevilmeyen arkadaşlar) için de gelişigüzel kullanılır: örneğin bazı böceklerin larvaları, hatta köryılan denen bacaksız, yılana benzeyen kertenkele gibi bazı omurgalılar için.
+
+Oysa bu ad doğru anlamıyla yalnızca belirli yetişkin omurgasızlar (ve avukatlar) için kullanılır. Solucanlar neredeyse bütün ekosistemlerde büyük rol oynar. Kimi kara solucanları toprağı işler. Birçok solucan, insanlar dahil bitki ve hayvanların asalağıdır. Serbest yaşayan, yani asalak olmayan birçok solucan ise besin zincirinin önemli bir halkasıdır (hatta bazıları, yeterince şişirilip pazarlanırsa iyi para bile kazandırır!).
+
+= Neye benzerler?
+
+Bütün solucanlar iki yanlı bakışımlıdır; yani gövdelerinin iki yanı birbirinin aynısıdır.
+
+Pulları ve gerçek bacakları yoktur; ama yüzgeç ve kıl gibi uzantıları (makineli tüfekleri de unutmayalım) olabilir. Birçok solucanın çevresindeki kimyasal değişimleri algılayan duyu organları, bazılarının da ışığı algılayan organları vardır.
+
+Farklı solucan gruplarının iç yapısı da çok farklı olabilir. Örneğin yassı solucanlarda sölom, yani iç organlarla gövde duvarı arasındaki boşluk yoktur. Sindirim kanalları da olmayabilir ya da çok basit olabilir. (O zaman giysinin içi epey kötü kokuyor olmalı!) Hortumlu solucanlarda da sölom yoktur; ama ağzı ve anüsü ayrı, tam bir bağırsakları (evrimde ilerlemenin gerçek ölçüsü!) ve gerçek bir dolaşım sistemleri olduğu için evrim açısından yassı solucanlardan daha gelişmiştirler. Yuvarlak solucanların ise tam bir sindirim sistemi ve psödosölomu, yani yalancı sölomu vardır.
+
+En gelişmişleri halkalı solucanlardır; çünkü gerçek bir sölomları ile iyi gelişmiş sindirim, solunum, dolaşım ve sinir sistemleri vardır. (Bir dahaki sefere birinin üstüne basarken bunu hatırla!)
+
+Bazı solucanlar son derece hareketlidir; toprağı kazar, sürünür ya da yüzerler (Jim söz konusuysa zıplar, sallanır ve uçarlar!). Bazıları ise yerleşiktir; kendi yaptıkları oyuklarda ya da borularda yaşarlar. Kimi solucanlar leşçil, kimileri etçil avcı, kimileri de tümüyle asalaktır.
+
+Bazı solucanlar eşeyli ürer. Tek bir bireyde hem erkek hem dişi üreme organlarının bulunması, yani erdişilik, birçok solucan grubunda yaygındır.
+
+Yeni bireylerin başka bir bireyin gövde hücrelerinden geliştiği eşeysiz üreme de bazı gruplarda görülür (Jim prensesle yalnızca arkadaş olmak istiyor!)
+
+Annelida filumunu oluşturan halkalı solucanların uzun, yuvarlak ya da yassı gövdeleri enine halkalarla bölütlere ayrılır. Filum üç ana sınıfa bölünür: Polychaeta, Oligochaeta ve Hirudinea. En büyük sınıf olan Polychaeta'da (bunları ezberle, sınavda çıkacak!) çoğunlukla okyanusta yaşayan solucanlar bulunur. (Jim'in Kaliforniya'daki evi.) Çoğu asalak değildir ve parlak renklidir. Kimi serbestçe yüzer, kimi durmadan kazar. Kimi de yerleşiktir ve okyanus tabanında kumdan borular içinde yaşar. Bazıları borularını yan yana yapıp koloniler kurar. Spirorbis ve Serpula cinsinden solucanlar, sert nesnelere yapışabilen kireçli borularını kendileri salgılar.
+
+Oligochaeta sınıfında bildiğimiz toprak solucanı (Jim'in ailesi olmalı), toprakta yaşayan başka türler ve bazı su türleri vardır. Gövdelerinin altından çıkan, seta denen oynar kılları vardır (tıraş olmaktan iyidir). Bu sınıfın üyeleri çoğunlukla toprağı kazıp çürüyen organik maddeyle beslenen leşçillerdir (Jim ise her zaman bifteği yeğler!).
+
+Hirudinea sınıfı sülüklerden oluşur; bunların çoğu kan emen asalaklardır (vergi memurları). Biri önde, biri arkada iki büyük vantuzları vardır; bunlarla konaklarının (vergi mükelleflerinin) derisine yapışırlar.
+
+Halkalı solucanların serbest yaşayan ve asalak 9.000 kadar türü vardır ve öteki omurgasızlara göre bazı evrimsel üstünlükler gösterirler (kafalarına tuhaf bir uzay giysisi düşünce süper güç kazanabilirler). Gövdeleri ince bir kütikulayla kaplıdır. En belirgin gelişmelerden biri, ayrı ama temelde eşdeğer bir dizi parçaya bölünmüş olmalarıdır. Bölütlenme eklembacaklılarda ve omurgalılarda da görülür.
+
+Halkalı solucanların dolaşım sistemi kapalıdır: Kan, kasılarak kanı ilerleten ayrı kan damarları içinde dolaşır. (Daha ilkel omurgasızlarla eklembacaklıların açık dolaşım sisteminde kan, toplardamar ya da atardamarlara girmeden bir boşluktan ötekine akar.) Boşaltım, sindirim ve solunum sistemleri iyi gelişmiştir. Ayrıca gangliyon denen sinir hücresi kümeleri olan gelişmiş bir sinir sistemleri vardır; bu kümeler ilkel beyin sayılır (çoğumuzun beynine benzer ama daha gelişmiştir). Halkalı solucanların sölomu yumuşakçalarınkinden çok daha gelişmiştir.
+
+En tanıdık iki halkalı solucan grubu toprak solucanları ve sülüklerdir. Ama halkalı solucanların çoğu, insanların pek bilmediği okyanus türleridir. Bunların bir bölümü okyanus tabanında sürünür, bir bölümü de kendi yaptığı borularda ya da oyuklarda yaşar.
+
+= Sosyal davranış
+
+Bütün canlılar kendi türünün öteki üyeleriyle ilişki kurar. Amipte bu ilişki, hayvanın ikiye bölündüğü kısa süreyle sınırlıdır. Sosyal böcekler gibi türlerde ise ilişki o kadar gereklidir ki tek başlarına hayatta kalamazlar. Bu, olgunlaşana kadar (bazı ezikler için 35-40 yaş) başkalarına bağımlı olan insanlar için de geçerlidir. Bütün hayvanlarda bir tür sosyal düzen vardır. Ama düzenin biçimi türün sinir sistemine göre değişir. Gerçek sosyal düzende aynı türün hayvanları birbirine tepki verir. Aynı türün hayvanları, yani türdeşler, sosyal davranış göstermeden de birbirine yakın durabilir. Örneğin yumuşakça larvaları, ışığın şiddeti değişince su yüzeyine yüzebilir. Yığılma denen bu toplanma, çevredeki fiziksel bir etkiye verilen ortak tepkiden doğar. Bir tepki ancak türdeşten gelen görsel, kimyasal, işitsel ya da başka bir uyarana verildiğinde gerçekten sosyaldir. Bu uyaranlar sonucunda hayvanlar bağ kurmak ya da dövüşmek için birbirine yaklaşabilir. Birbirine benzemeseler de ikisi de sosyal davranış örneğidir.
+
+Türdeşlerin kurduğu bağın türü, sinir ve hormon sistemlerinin bir ölçüsüdür. Görece basit sistemli canlılar birbirine ancak çekici ya da itici uyaranlar yaydıkları sürece tepki verebilir. Örneğin bir solucan, üreme döneminde salgılanan bazı kimyasallar (alkol?) yüzünden başka bir solucana yaklaşır. Çiftleşme bitince birbirleriyle hiçbir işleri kalmaz (bana uyar!). Kaya balığı, yumurtalarının yanında ancak kendi hormon durumu ile yumurtaların kimyasal ve görsel özellikleri aynı kaldığı sürece bekler. Yavrular yumurtadan çıkınca onlara herhangi bir küçük balığa davrandığı gibi davranır ve onları yemeye çalışır. Kaya balığı yavruların kendi yavrusu olduğunu anlamaz. Yönelim, değişen hormon düzeyleri ve başka süreçler de rol oynar; ama sosyal bağ öncelikle hayvanlar arasında karşılıklı uyarım ve besin alışverişine bağlıdır (bende genelde önce yemek gelir, karşılıklı uyarım alışverişine ondan sonra izin var!!). Bir çiftin ya da grubun karşılıklı uyarımı, sosyal grupların düzeni için temeldir.
