@@ -4,6 +4,8 @@
 **statically recompiling** the original `WORM.EXE` into C and running it on top of SDL3.
 The name comes from the suit that turned an ordinary earthworm into a hero.
 
+https://github.com/user-attachments/assets/bf6e734a-79bb-4154-a364-2b33018044ae
+
 ## What it adds
 
 * **Native 64-bit program for Windows, macOS and Linux**: no compatibility settings, no 256-colour mode, no CD in the drive.
