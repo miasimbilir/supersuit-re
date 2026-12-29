@@ -11,6 +11,7 @@ https://github.com/user-attachments/assets/bf6e734a-79bb-4154-a364-2b33018044ae
 * **Native 64-bit program for Windows, macOS and Linux**: no compatibility settings, no 256-colour mode, no CD in the drive.
 * **Full screen by default**, sharp integer scaling to any size; window mode in the options (Alt+Enter toggles).
 * **Widescreen 16:9 and 16:10**: the levels show more to the sides. The title and single-screen scenes stay 4:3.
+  <br><img width="755" height="238" alt="The same moment in the original 4:3 picture and in widescreen 16:9" src="https://github.com/user-attachments/assets/82482beb-8c44-443a-8f32-51ddb822b657">
 * **Filters**: Sharp, Faithful (MMPX pixel-art smoothing) and CRT (scanlines, curved glass, glow).
 * **Console-style menus** in the game's own font: a title menu, a pause menu on Esc / Start, options, level select and
   controls, all usable with keyboard, mouse or controller.
