@@ -238,8 +238,8 @@ static struct {
 } cd;
 static int32_t track_length[CD_MAX_TRACK + 2];   /* frames; -1 unknown, -2 missing */
 /* Audio track lengths of the retail disc (frames, ripped length = disc length - CD_COUNT_SKEW), tracks 02..28.
- * Used when a track's WAV is missing (an .iso or a folder copy has no music): the game measures tracks 9 and 10
- * as its disc check and plays no music without them, so the disc must still look complete, only silent. */
+ * Answered to MCI_STATUS_LENGTH (the game measures tracks 9 and 10 as its disc check and closes if they are wrong), and the
+ * playing time of a track whose WAV is missing (an .iso or a folder copy has no music): the disc looks complete, only silent. */
 static const int32_t DISC_FRAMES[CD_MAX_TRACK - 1] = {
     926, 926, 926, 926, 7789, 926, 926, 26059, 16475, 16253, 20514, 13370, 926, 18016,
     16376, 4210, 20178, 13553, 14270, 15333, 20565, 17519, 926, 926, 926, 5716, 776 };
@@ -404,8 +404,10 @@ static uint32_t mci_send(uint32_t dev, uint32_t msg, uint32_t fl, uint32_t p) {
         switch (item) {
         case 1: {                                              /* MCI_STATUS_LENGTH */
             int32_t fr = 0;
-            if (t) { int32_t l = track_frames(t); if (l < 0) return 282; fr = l + CD_COUNT_SKEW; }
-            else for (int k = 2; k <= CD_MAX_TRACK; k++) { int32_t l = track_frames(k); if (l >= 0) fr += l + CD_COUNT_SKEW; }
+            /* always the retail lengths: the game compares tracks 9 and 10 to the frame and closes if they differ, and a WAV
+             * can be a little shorter (images cut at INDEX 00, installs made by 0.1.0). Playback uses the WAV itself. */
+            if (t) { if (t < 2 || t > CD_MAX_TRACK) return 282; fr = DISC_FRAMES[t - 2]; }
+            else for (int k = 2; k <= CD_MAX_TRACK; k++) fr += DISC_FRAMES[k - 2];
             v = frames_in_format(t, fr, false); break;
         }
         case 2: {                                              /* MCI_STATUS_POSITION */

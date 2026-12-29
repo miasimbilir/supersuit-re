@@ -15,3 +15,6 @@ Not compared (undefined per Intel or not modelled): AF everywhere; mul/imul SF/Z
 bt* OF/SF/PF/AF; div/idiv all flags; shld/shrd OF (count != 1). Condition codes are compared only if they depend on defined flags.
 Not tested: call/ret/jmp (dispatcher), loop/jecxz, in/out/int, fs: segment, segment push/pop, 16-bit shld/shrd (not in the game),
 f80 mantissa beyond double precision (the model is double), x87 exponential/trigonometric instructions (not in the game), x87 exception flags (PE/IE...) and C1.
+
+`cd_images.py` checks the setup: it builds the usual kinds of CD image from your own copy, prepares each one and starts the game
+(`python tests/cd_images.py <program> <your .cue> <work folder>`).

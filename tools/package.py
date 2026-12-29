@@ -17,7 +17,7 @@ NAME, FILE, VERSION = define('APP_NAME'), define('APP_FILE'), define('RC_VERSION
 PLATFORM = {
     'windows': dict(PROGRAM=FILE + '.exe', COMMAND=FILE + '.exe', PLATFORM='', SAVES=f'recompdata/saves next to {FILE}.exe.'),
     'linux': dict(PROGRAM=FILE, COMMAND='./' + FILE, SAVES='recompdata/saves next to the program.',
-                  PLATFORM='Linux: x64, glibc 2.34 or later (2022 and newer systems).\n'),
+                  PLATFORM='Linux: x64, glibc 2.35 or later (2022 and newer systems).\n'),
     'macos': dict(PROGRAM=NAME + '.app', COMMAND=f'"{NAME}.app/Contents/MacOS/{FILE}"',
                   SAVES=f"~/Library/Application Support/{NAME}/saves (or the launcher's data folder).",
                   PLATFORM='The app is not notarized by Apple. If macOS blocks the first start, open System Settings > Privacy & Security,\n'

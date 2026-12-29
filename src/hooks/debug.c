@@ -80,7 +80,7 @@ uint32_t dbg_frame(uint32_t eip) {
         if (big && (f = fopen("asciiset.bin", "wb"))) { fwrite(M + big, 1, 0x10000, f); fclose(f); }
         extern uint32_t lang_letter_set;                  /* our accented ones (text_lang.c) */
         if (lang_letter_set && (f = fopen("asciiset2.bin", "wb"))) { fwrite(M + lang_letter_set, 1, 0x10000, f); fclose(f); }
-        if ((f = fopen("sprites.bin", "wb"))) {            /* every sprite set of the level: name, size, data */
+        if ((f = fopen("sprites.bin", "wb"))) {            /* every sprite set of the level: name, size, data (analysis/sprites.py) */
             for (uint32_t v = 0x4ad100; v < 0x4aeb00; v += 4) {   /* the variables that point to them */
                 uint32_t set = R32(v); if (set < 0x4b3000u || set > 0x8000000u || R32(set) != 0x34561234u) continue;
                 uint32_t n = R16(set + 0xa), end = 0;
@@ -99,11 +99,23 @@ uint32_t dbg_frame(uint32_t eip) {
     return HOOK_CONTINUE;
 }
 
+/* RC_SWEEP: the steps of a frame that move Jim and the camera are left out, Jim waits above the screen */
+uint32_t dbg_still(uint32_t eip) {
+    (void)eip;
+    static int on = -1;
+    if (on < 0) on = getenv("RC_SWEEP") != NULL;
+    if (!on) return HOOK_CONTINUE;
+    W16(0x45951a, (uint16_t)(R16(0x4594b6) + 160)); W16(0x45951c, (uint16_t)(R16(0x4594b8) + 0x20));   /* 0xf0 = top of the screen */
+    uint32_t back = R32(R.esp); R.esp += 4;
+    return back;
+}
+
 /* sub_4118f8: once per frame in a level, checks the end-of-level countdown (0x45e74d; 0x45e60f = completed).
  *   RC_TOUR=ms         finish every level after so many ms, through the game's own code
  *   RC_START_STAGE=n   with it: the first level finished is followed by entry n of the game's level order (0x4a22ae)
  *   RC_EASY=1          with it: the ending of the easy difficulty (the long text)
  *   RC_WARP=ms         move to a random place of the level every so many ms (RC_WARP_SEED=n)
+ *   RC_SWEEP=px       move the camera over the whole level, row by row, px pixels a frame
  *   RC_DIE=ms          lose a life every so many ms (countdown 0x45e74a) */
 uint32_t dbg_level_end(uint32_t eip) {
     (void)eip;
@@ -124,6 +136,21 @@ uint32_t dbg_level_end(uint32_t eip) {
         uint32_t x = w > 500 ? 32 + (seed >> 8) % (w - 400) : 0, y = h > 400 ? 32 + (seed >> 12) % (h - 300) : 0;
         W16(0x4594b6, (uint16_t)x); W16(0x4594b8, (uint16_t)y);
         log_msg("warp: camera %u,%u of %ux%u (level %d)", x, y, w, h, (int)R32(0x4454b4));
+    }
+    static int sweep = -2, row, dir = 1, down, back;                 /* serpentine over the whole map */
+    if (sweep == -2) { const char *e = getenv("RC_SWEEP"); sweep = e ? atoi(e) : -1; row = -1; }
+    if (sweep > 0 && R32(0x4454a8)) {                          /* as the game scrolls: position, rest for the 16-pixel steps, flag */
+        int w = R16(0x4594ae) * 16, h = R16(0x4594b0) * 16, x = R16(0x4594b6), y = R16(0x4594b8), dx = 0, dy = 0;
+        uint32_t map = R32(0x4454a8);
+        w = SDL_max(w, R16(map) * 8); h = R16(map + 2) * 8;
+        if (row < 0) { row = 0; back = 0; while (y - back > 24) back += 8; }
+        if (back > 0) { dy = y > 24 ? -8 : 0; back -= 8; }     /* first to the top */
+        else if (down > 0) { dy = y + 4 <= h - 240 ? 4 : 0; down -= 4; if (!dy) { log_msg("sweep: bottom"); back = y; down = 0; } }
+        else if (x + dir * sweep >= 24 && x + dir * sweep <= w - 353) dx = dir * sweep;
+        else { dir = -dir; down = 160; log_msg("sweep: row %d of %dx%d at %d", row++, w, h, y); }
+        if (dx) { W16(0x4594b6, (uint16_t)(x + dx)); W16(0x45e6f7, (uint16_t)(R16(0x45e6f7) + dx)); W8(dx > 0 ? 0x45e71b : 0x45e71a, 0xff); }
+        if (dy) { W16(0x4594b8, (uint16_t)(y + dy)); W16(0x45e6f9, (uint16_t)(R16(0x45e6f9) + dy)); W8(dy > 0 ? 0x45e71d : 0x45e71c, 0xff); }
+        W8(0x45e74a, 0);
     }
     if (die > 0 && now - died >= (uint32_t)die) { died = now; W8(0x45e74a, 1); log_msg("tour: losing a life in stage %d", stage); }
     if (tour > 0 && now - since >= (uint32_t)tour) {

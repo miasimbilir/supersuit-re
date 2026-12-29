@@ -114,9 +114,14 @@ typedef struct {
     int data_offset;          /* position of the user data inside a sector of a data track (16 / 24 / 0) */
     int64_t start, end;      /* sectors inside the file: [start, end) - start = INDEX 01 */
     int64_t i0;            /* INDEX 00 (-1 if absent) */
+    int64_t pregap;        /* PREGAP: frames before INDEX 01 that the image does not hold */
+    /* A track lasts until the next track's INDEX 01, as in the CD's table of contents (the game checks two lengths exactly).
+     * What [start, end) lacks: frames at the start of the next track's file, then silence. */
+    char tail_file[1024]; int64_t tail_start, tail, silence;
 } Track;
 static Track tracks[TRACK_MAX]; static int track_count;
 
+static int64_t track_frames(const Track *t) { return t->end - t->start + t->tail + t->silence; }
 static int msf(const char *s) { int m = 0, sn = 0, f = 0; sscanf(s, "%d:%d:%d", &m, &sn, &f); return (m * 60 + sn) * 75 + f; }
 
 static bool read_cue(const char *path, char *reason, size_t reason_size) {
@@ -141,20 +146,27 @@ static bool read_cue(const char *path, char *reason, size_t reason_size) {
             c->i0 = -1; c->start = -1;
         } else if (!SDL_strncasecmp(p, "INDEX", 5) && c) {
             int k = 0; char t[32] = ""; sscanf(p + 5, "%d %31s", &k, t);
-            if (k == 0) c->i0 = msf(t); else if (k == 1) c->start = msf(t);
-        }
+            if (k == 0) c->i0 = msf(t);
+            else if (k == 1) {
+                c->start = msf(t);
+                if (strcmp(c->file, file)) { SDL_strlcpy(c->file, file, sizeof c->file); c->i0 = -1; }   /* INDEX 00 was at the end of the file before */
+            }
+        } else if (!SDL_strncasecmp(p, "PREGAP", 6) && c) c->pregap = msf(p + 6);
     }
     fclose(f);
-    /* ends: the next track's INDEX 00 in the same file (else 01), otherwise end of file */
+    /* ends: the next track's INDEX 01 in the same file, otherwise the end of the file and the gap at the start of the next one */
     for (int i = 0; i < track_count; i++) {
         if (tracks[i].start < 0) { SDL_snprintf(reason, reason_size, "Track %d has no INDEX 01", tracks[i].no); return false; }
-        if (i + 1 < track_count && !strcmp(tracks[i + 1].file, tracks[i].file))
-            tracks[i].end = tracks[i + 1].i0 >= 0 ? tracks[i + 1].i0 : tracks[i + 1].start;
+        Track *next = i + 1 < track_count ? &tracks[i + 1] : NULL;
+        if (next) tracks[i].silence = next->pregap;
+        if (next && !strcmp(next->file, tracks[i].file)) tracks[i].end = next->start;
         else {
             int64_t b = file_size(tracks[i].file);
             if (b < 0) { SDL_snprintf(reason, reason_size, "Missing file %s", tracks[i].file); return false; }
             tracks[i].end = b / tracks[i].sector_size;
+            if (next && next->i0 >= 0 && next->start > next->i0) { SDL_strlcpy(tracks[i].tail_file, next->file, sizeof tracks[i].tail_file); tracks[i].tail_start = next->i0; tracks[i].tail = next->start - next->i0; }
         }
+        if (tracks[i].end < tracks[i].start) tracks[i].end = tracks[i].start;
     }
     if (!track_count) SDL_snprintf(reason, reason_size, "No tracks listed in %s", path);
     return track_count > 0;
@@ -180,7 +192,7 @@ static bool read_ccd(const char *path, char *reason, size_t reason_size) {
     fclose(f);
     int64_t total = file_size(img) / 2352;
     for (int i = 0; i < track_count; i++)
-        tracks[i].end = i + 1 < track_count ? (tracks[i + 1].i0 >= 0 ? tracks[i + 1].i0 : tracks[i + 1].start) : total;
+        tracks[i].end = i + 1 < track_count ? tracks[i + 1].start : total;
     if (!track_count) SDL_snprintf(reason, reason_size, "No tracks listed in %s", path);
     return track_count > 0;
 }
@@ -266,20 +278,28 @@ static bool write_all(const char *p, const void *d, size_t n) {
     SDL_IOStream *s = SDL_IOFromFile(p, "wb"); if (!s) return false;
     bool ok = SDL_WriteIO(s, d, n) == n; return SDL_CloseIO(s) && ok;
 }
+/* appends frames of a raw image file (path NULL: silence) */
+static bool copy_frames(FILE *o, const char *path, int64_t first, int64_t frames) {
+    static uint8_t buffer[2352 * 64];
+    if (frames <= 0) return true;
+    FILE *g = path ? fopen(path, "rb") : NULL; if (path && !g) return false;
+    bool ok = !g || !_fseeki64(g, first * 2352, SEEK_SET);
+    if (!g) memset(buffer, 0, sizeof buffer);
+    for (int64_t left = frames * 2352; ok && left > 0;) {
+        size_t k = left < (int64_t)sizeof buffer ? (size_t)left : sizeof buffer;
+        ok = (!g || fread(buffer, 1, k, g) == k) && fwrite(buffer, 1, k, o) == k;
+        left -= (int64_t)k;
+    }
+    if (g) fclose(g);
+    return ok;
+}
 static bool write_wav(const char *p, Track *z) {
-    FILE *g = fopen(z->file, "rb"); if (!g) return false;
-    FILE *o = fopen(p, "wb"); if (!o) { fclose(g); return false; }
-    uint32_t pcm_bytes = (uint32_t)((z->end - z->start) * 2352);
+    FILE *o = fopen(p, "wb"); if (!o) return false;
+    uint32_t pcm_bytes = (uint32_t)(track_frames(z) * 2352);
     uint8_t h[44] = "RIFF\0\0\0\0WAVEfmt \x10\0\0\0\x01\0\x02\0\x44\xac\0\0\x10\xb1\x02\0\x04\0\x10\0data";
     uint32_t r = pcm_bytes + 36; memcpy(h + 4, &r, 4); memcpy(h + 40, &pcm_bytes, 4);
-    bool ok = fwrite(h, 1, 44, o) == 44 && !_fseeki64(g, z->start * 2352, SEEK_SET);
-    static uint8_t buffer[2352 * 64];
-    for (uint32_t remaining = pcm_bytes; ok && remaining;) {
-        uint32_t k = remaining < sizeof buffer ? remaining : (uint32_t)sizeof buffer;
-        ok = fread(buffer, 1, k, g) == k && fwrite(buffer, 1, k, o) == k;
-        remaining -= k;
-    }
-    fclose(g);
+    bool ok = fwrite(h, 1, 44, o) == 44 && copy_frames(o, z->file, z->start, z->end - z->start)
+        && copy_frames(o, z->tail_file, z->tail_start, z->tail) && copy_frames(o, NULL, 0, z->silence);
     return !fclose(o) && ok;
 }
 
@@ -405,12 +425,12 @@ static int run_prepare(const char *game, bool identify_only, char *reason, size_
         }
         fclose(vf);
         int64_t total = 0, done = 0;
-        for (int i = 1; i < track_count; i++) if (tracks[i].audio) total += tracks[i].end - tracks[i].start;
+        for (int i = 1; i < track_count; i++) if (tracks[i].audio) total += track_frames(&tracks[i]);
         for (int i = 1; i < track_count; i++) {
             if (!tracks[i].audio) continue;
             char h[1400], m[64]; SDL_snprintf(h, sizeof h, "%s/track%02d.wav", audio_dir, tracks[i].no);
             if (!write_wav(h, &tracks[i])) { SDL_snprintf(reason, reason_size, "Could not write the music to %s", audio_dir); return 4; }
-            done += tracks[i].end - tracks[i].start;
+            done += track_frames(&tracks[i]);
             SDL_snprintf(m, sizeof m, "Music track %d", tracks[i].no);
             progress(0.2 + 0.78 * (double)done / (total ? total : 1), m);
         }

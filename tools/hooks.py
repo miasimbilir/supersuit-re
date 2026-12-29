@@ -12,6 +12,8 @@ HOOKS = {
     0x412512: 'ws_early_spawn',
     0x4126e8: 'ws_early_spawn',
     0x4126f3: 'ws_early_spawn',
+    0x436a03: 'ws_object_area',
+    0x436a26: 'ws_object_area',
     0x430b8f: 'ws_backdrop_scroll',
     0x43b887: 'ws_frame_camera',     # sub_43b648: camera copies are ready
     0x43b8a5: 'ws_frame_cull',
@@ -70,6 +72,15 @@ HOOKS = {
     0x437c1f: 'fix_snot_zero_rows',  # src/hooks/fixes.c: crash in Snot a Problem
     0x437750: 'dbg_poke',            # src/hooks/debug.c: RC_POKE
     0x4118f8: 'dbg_level_end',       # src/hooks/debug.c: RC_TOUR, RC_DIE
+    0x413f3b: 'dbg_still',           # RC_SWEEP: no camera following, no Jim
+    0x410717: 'dbg_still',
+    0x411ab2: 'dbg_still',
+    0x411aab: 'dbg_still',
+    0x41124b: 'dbg_still',
+    0x40fd93: 'dbg_still',
+    0x4100c7: 'dbg_still',
+    0x412af1: 'dbg_still',
+    0x412bf8: 'dbg_still',
     0x43b648: 'dbg_frame',           # src/hooks/debug.c: once per frame
     0x43a45c: 'progress_level_load',      # continue (src/hooks/progress.c), then RC_START_LEVEL
     0x434ad6: 'progress_level_start',     # every level start: save, or put a save back
